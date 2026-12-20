@@ -1,0 +1,40 @@
+{
+  "version": "0.1.0",
+  "description": "Real-time crypto derivatives, US Spot ETFs, global macro & Brazil B3 intelligence terminal (Rust + Tauri v2).",
+  "homepage": "https://coinlackey.com/products/desktop",
+  "license": {
+    "identifier": "Proprietary",
+    "url": "https://coinlackey.com/terms"
+  },
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/coinlackey/desktop-releases/releases/download/v0.1.0/CoinLackey_0.1.0_x64-setup.exe",
+      "hash": "f9e35867468de629a1ab5679826330bc78d18bf684271c66ac4e30389744e883"
+    }
+  },
+  "installer": {
+    "script": [
+      "Start-Process -FilePath \"$dir\\CoinLackey_0.1.0_x64-setup.exe\" -ArgumentList '/S', \"/D=$dir\" -Wait",
+      "Remove-Item \"$dir\\CoinLackey_0.1.0_x64-setup.exe\" -Force"
+    ]
+  },
+  "uninstaller": {
+    "script": "if (Test-Path \"$dir\\uninstall.exe\") { Start-Process -FilePath \"$dir\\uninstall.exe\" -ArgumentList '/S' -Wait }"
+  },
+  "shortcuts": [
+    [
+      "coinlackey-desktop.exe",
+      "CoinLackey"
+    ]
+  ],
+  "checkver": {
+    "github": "https://github.com/coinlackey/desktop-releases"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/coinlackey/desktop-releases/releases/download/v$version/CoinLackey_$version_x64-setup.exe"
+      }
+    }
+  }
+}
